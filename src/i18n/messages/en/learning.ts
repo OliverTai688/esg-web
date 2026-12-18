@@ -84,24 +84,18 @@ const learning = {
     interviews: { title: "Interviews", short: "Interviews", description: "First-hand stories from sustainability practitioners: hear how pioneers in different fields turn ideas into action." },
   },
   // rev2 #41 #42 #43: the CO-ESG Academy block at the bottom of /learning (src/components/site/CoesgBand.tsx).
-  // No LINE or LinkedIn button here (#41③).
+  // No LINE or LinkedIn button here (#41③). Final round R12: the store card only, with the
+  // client's final copy; the subscription card and the intro's sentence about it are removed.
   academy: {
     kicker: "CO-ESG Academy",
     title: "Visit the CO-ESG Store",
-    intro: "Want a single course? Visit the CO-ESG Store. Want to keep learning every week? Subscribe to CO-ESG Academy for weekly online classes and recordings. Want to try it yourself first? Use our online tools.",
+    intro: "Want a single course? Visit the CO-ESG Store. Want to try it yourself first? Use our online tools.",
     store: {
       title: "CO-ESG Store",
-      // 待客戶確認 (D5, rev2 #41②): placeholder until the client sends the English
-      // for the confirmed Chinese wording.
-      body: "CO-ESG Academy courses are in the CO-ESG Store. Pick the one you need and buy it on its own. Taught in Mandarin.",
-      cta: "Go to the CO-ESG Store",
-      logo: "CO-ESG CLASS",
-    },
-    subscription: {
-      title: "CO-ESG Academy Subscription",
-      body: "Weekly online classes, recordings, speaker slides, a peer community and course discounts. Taught in Mandarin.",
+      body: "Single online lectures and sustainable products from our speakers and partners. The store is in Chinese, lectures are taught in Mandarin, and physical products ship within Taiwan only.",
       cta: "Go to the CO-ESG Store",
     },
+    subscription: undefined,
     tools: {
       title: "Online tools",
       body: "Try our self-service tools. In Chinese.",

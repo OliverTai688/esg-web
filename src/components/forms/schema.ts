@@ -4,7 +4,7 @@
 
 export type FormKind = "contact" | "subscribe" | "whitepaper"
 
-export type FieldError = "required" | "email" | "tooLong" | "option"
+export type FieldError = "required" | "email" | "tooLong" | "option" | "consent"
 
 /** Error codes the API returns; `network` is added by the client. */
 export type SubmitError = "invalid" | "rate_limited" | "not_configured" | "send_failed" | "network"
@@ -13,7 +13,13 @@ export interface FieldRule {
   required?: boolean
   max: number
   email?: boolean
+  /** A checkbox the visitor must tick; empty reports "consent" instead of "required". */
+  consent?: boolean
 }
+
+// Final round R15: the subscription and whitepaper forms need the visitor to agree to the
+// privacy policy (a required checkbox, unticked at first). The browser sends "yes" when ticked.
+const consent: FieldRule = { required: true, max: 3, consent: true }
 
 export const formFields: Record<FormKind, Record<string, FieldRule>> = {
   contact: {
@@ -25,6 +31,7 @@ export const formFields: Record<FormKind, Record<string, FieldRule>> = {
   },
   subscribe: {
     email: { required: true, max: 254, email: true },
+    consent,
   },
   whitepaper: {
     name: { required: true, max: 100 },
@@ -32,6 +39,7 @@ export const formFields: Record<FormKind, Record<string, FieldRule>> = {
     email: { required: true, max: 254, email: true },
     paperId: { required: true, max: 100 },
     paperTitle: { required: true, max: 200 },
+    consent,
   },
 }
 
@@ -41,7 +49,7 @@ export const HONEYPOT_FIELD = "website"
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function checkField(rule: FieldRule, value: string): FieldError | null {
-  if (!value) return rule.required ? "required" : null
+  if (!value) return rule.required ? (rule.consent ? "consent" : "required") : null
   if (value.length > rule.max) return "tooLong"
   if (rule.email && !EMAIL_PATTERN.test(value)) return "email"
   return null

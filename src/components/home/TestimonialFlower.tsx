@@ -21,6 +21,16 @@ interface Testimonial {
 interface Logo {
   src: string
   alt: string
+  /** Width ÷ height of the logo file. Given: the logo fills the largest box that fits in the
+      disc (final round R01, 臺灣休閒農業學會 and 齊禾). Not given: the box is 64% of the disc. */
+  ratio?: number
+}
+
+// The largest box of this aspect ratio whose corners stay inside the disc, as % of the disc,
+// with a small margin (94%).
+function logoBox(ratio: number) {
+  const diagonal = Math.sqrt(1 + ratio * ratio)
+  return { width: `${(94 * ratio) / diagonal}%`, height: `${94 / diagonal}%` }
 }
 
 // S7 · Client feedback: four partners are four petals around one centre
@@ -34,12 +44,24 @@ interface Logo {
 // 64% of the disc, so even its corners stay well inside the circle (rev2 #23).
 // Feedback from a person without a brand (no `client`) is a text card below
 // the flower, with no logo drawn for it (rev2 #22).
+//
+// Final round R01: the Chinese name sits inside the petal on every screen, wrapping
+// after four characters (臺灣休閒／農業學會), and the discs are larger. A petal is a
+// narrow lens along one diagonal (its two pointed corners), so the disc and the name
+// are placed along that diagonal: the disc a little towards the upper pointed corner,
+// the name towards the lower one, where the lens still has room for two lines. `dx`
+// is the lower corner's side: 1 = bottom right, -1 = bottom left. Positions are in %
+// of the petal, so they hold at every size. English names are long and stay off the
+// petal (as before); the quote beside the flower and the button's label carry them.
 const PETALS = [
-  { radius: "rounded-tr-[100%] rounded-bl-[100%] rounded-tl-none rounded-br-none", tone: "bg-brand-orange text-ink", gather: { "--gx": "-10%", "--gy": "-10%", "--gr": "-15deg" } },
-  { radius: "rounded-tl-[100%] rounded-br-[100%] rounded-tr-none rounded-bl-none", tone: "bg-brand-yellow text-ink", gather: { "--gx": "10%", "--gy": "-10%", "--gr": "15deg" } },
-  { radius: "rounded-tl-[100%] rounded-br-[100%] rounded-tr-none rounded-bl-none", tone: "bg-ink text-white", gather: { "--gx": "-10%", "--gy": "10%", "--gr": "15deg" } },
-  { radius: "rounded-tr-[100%] rounded-bl-[100%] rounded-tl-none rounded-br-none", tone: "bg-brand-grey text-white", gather: { "--gx": "10%", "--gy": "10%", "--gr": "-15deg" } },
+  { radius: "rounded-tr-[100%] rounded-bl-[100%] rounded-tl-none rounded-br-none", tone: "bg-brand-orange text-ink", dx: 1, gather: { "--gx": "-10%", "--gy": "-10%", "--gr": "-15deg" } },
+  { radius: "rounded-tl-[100%] rounded-br-[100%] rounded-tr-none rounded-bl-none", tone: "bg-brand-yellow text-ink", dx: -1, gather: { "--gx": "10%", "--gy": "-10%", "--gr": "15deg" } },
+  { radius: "rounded-tl-[100%] rounded-br-[100%] rounded-tr-none rounded-bl-none", tone: "bg-ink text-white", dx: -1, gather: { "--gx": "-10%", "--gy": "10%", "--gr": "15deg" } },
+  { radius: "rounded-tr-[100%] rounded-bl-[100%] rounded-tl-none rounded-br-none", tone: "bg-brand-grey text-white", dx: 1, gather: { "--gx": "10%", "--gy": "10%", "--gr": "-15deg" } },
 ]
+// Centre of the disc and of the name, in % of the petal, for dx = 1 (mirrored for -1).
+const DISC = { x: 43, y: 43, size: 52 }
+const NAME = { x: 75, y: 75 }
 
 export function TestimonialFlower({
   items,
@@ -86,6 +108,8 @@ export function TestimonialFlower({
       <ul className="relative order-1 mx-auto grid w-full max-w-[460px] grid-cols-2 gap-2 lg:order-2">
         {petals.map(({ item, logo }, i) => {
           const petal = PETALS[i]
+          const chinese = /[\u4e00-\u9fff]/.test(item.name)
+          const at = (p: { x: number; y: number }) => ({ left: `${petal.dx > 0 ? p.x : 100 - p.x}%`, top: `${p.y}%` })
           return (
             <li key={item.name} className="scroll-gather" style={petal.gather as React.CSSProperties}>
               <button
@@ -99,25 +123,38 @@ export function TestimonialFlower({
                 aria-label={`${openLabel}${colon}${item.name}`}
                 aria-pressed={active === i}
                 className={cn(
-                  "flex aspect-square w-full flex-col items-center justify-center gap-1.5 p-4 text-center transition-transform duration-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/60",
+                  "relative block aspect-square w-full transition-transform duration-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/60",
                   petal.radius,
                   petal.tone,
                   active === i ? "scale-100" : "scale-[0.94] hover:scale-100",
                 )}
               >
-                {logo ? (
-                  <span className="relative block size-20 overflow-hidden rounded-full bg-white sm:size-24">
-                    <Image src={logo.src} alt="" fill sizes="96px" className="object-contain p-[18%]" />
-                  </span>
-                ) : (
-                  <span aria-hidden="true" className="text-4xl font-black sm:text-5xl">
-                    {item.name.slice(0, 1)}
+                <span
+                  className="absolute flex aspect-square -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full bg-white"
+                  style={{ ...at(DISC), width: `${DISC.size}%` }}
+                >
+                  {logo ? (
+                    logo.ratio ? (
+                      <span className="relative block" style={logoBox(logo.ratio)}>
+                        <Image src={logo.src} alt="" fill sizes="120px" className="object-contain" />
+                      </span>
+                    ) : (
+                      <Image src={logo.src} alt="" fill sizes="120px" className="object-contain p-[18%]" />
+                    )
+                  ) : (
+                    <span aria-hidden="true" className="text-4xl font-black text-ink sm:text-5xl">
+                      {item.name.slice(0, 1)}
+                    </span>
+                  )}
+                </span>
+                {chinese && (
+                  <span
+                    className="absolute w-max max-w-[4em] -translate-x-1/2 -translate-y-1/2 text-center text-xs font-bold leading-snug sm:text-sm"
+                    style={at(NAME)}
+                  >
+                    {item.name}
                   </span>
                 )}
-                {/* The leaf is narrow away from its centre: long names (all the English ones)
-                    spill off it, and so does any name on a phone. There the logo stands
-                    alone; the button's aria-label and the quote card carry the name. */}
-                <span className={cn("max-w-[9em] text-xs font-bold leading-snug sm:text-sm", logo && (/[\u4e00-\u9fff]/.test(item.name) ? "hidden sm:block" : "hidden"))}>{item.name}</span>
               </button>
             </li>
           )

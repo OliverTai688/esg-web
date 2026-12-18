@@ -2,13 +2,14 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { alternatesFor } from "@/lib/seo"
 import { site } from "@/lib/site"
-import { ChineseOnly, LegalLayout } from "../_legal/LegalLayout"
+import { LegalLayout } from "../_legal/LegalLayout"
 
 // ┌──────────────────────────────────────────────────────────────────────────┐
-// │ 草稿 DRAFT: 隱私權政策 (rev2 #7, D4)                                       │
-// │ Drafted by the web team under 個人資料保護法; awaiting confirmation by    │
-// │ 共好玟化 before launch. English: the client will supply the text; until   │
-// │ then /en/privacy shows "This page is currently available in Chinese only".│
+// │ 隱私權政策 (rev2 #7, D4; final round R14)                                  │
+// │ Chinese: drafted by the web team under 個人資料保護法. English: the        │
+// │ client's summary (confirmation appendix, 11/16 text with the 11/23        │
+// │ retention sentence). Both keep data "until the purpose is fulfilled or    │
+// │ you ask us to delete it" (decided 11/23; no two-year period).             │
 // │                                                                          │
 // │ Keep it true to the code. When any of these change, update this page:    │
 // │ - form fields: src/components/forms/schema.ts                            │
@@ -18,14 +19,16 @@ import { ChineseOnly, LegalLayout } from "../_legal/LegalLayout"
 // │ - the in-memory per-IP rate limit (src/app/api/forms/route.ts)           │
 // └──────────────────────────────────────────────────────────────────────────┘
 
-const UPDATED = "最後更新：2026 年 11 月 9 日"
+const UPDATED = "最後更新：2026 年 12 月 18 日"
+// The English summary's date is the launch date, filled in on launch day (launch task L01).
+const EN_UPDATED = "Last updated: [date]"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   if (locale === "en") {
     return {
       title: "Privacy Policy",
-      description: "How the Gung-Ho Culture CO-ESG website handles your personal data. Currently available in Chinese only.",
+      description: "A summary of how the Gung-Ho Culture CO-ESG website collects, uses and keeps your personal data, and your rights.",
       alternates: alternatesFor(locale, "/privacy"),
     }
   }
@@ -38,9 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  if (locale === "en") return <ChineseOnly title="Privacy Policy" href="/zh/privacy" linkLabel="Read the Privacy Policy [in Chinese]" />
-
   const mail = <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
+  if (locale === "en") return <EnglishSummary mail={mail} />
 
   return (
     <LegalLayout title="隱私權政策" updated={UPDATED}>
@@ -50,7 +52,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
       <h2>一、適用範圍</h2>
       <p>
-        本政策適用於本網站的中文版與英文版。本網站連到的外部網站，例如 ESG共學坊商城、線上工具、LINE、LinkedIn、Facebook、Google 表單與白皮書檔案的存放處，各有自己的隱私權政策，不適用本政策。
+        本政策適用於本網站的中文版與英文版。本網站連到的外部網站，例如永續商城、線上工具、LINE、LinkedIn、Facebook、Google 表單與白皮書檔案的存放處，各有自己的隱私權政策，不適用本政策。
       </p>
 
       <h2>二、我們透過表單蒐集的資料與用途</h2>
@@ -87,7 +89,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
       <h2>四、利用的期間、地區、對象與方式</h2>
       <ul>
-        <li>期間：自你送出表單起，到蒐集目的消失、你要求停止利用或刪除，或依法令須保存的期間屆滿為止。</li>
+        <li>期間：自你送出表單起，到蒐集目的消失或你要求刪除為止。</li>
         <li>
           地區：臺灣，以及本網站主機（Vercel Inc.）與郵件服務（Google）的主機所在地區。這些主機可能位於臺灣以外（例如美國），你的資料在寄送過程中會經過這些地區。
         </li>
@@ -145,6 +147,64 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         <br />
         客服信箱：{mail}
       </p>
+    </LegalLayout>
+  )
+}
+
+// English summary: the client's text, word for word (confirmation appendix). Only the date
+// waits for launch day.
+function EnglishSummary({ mail }: { mail: React.ReactNode }) {
+  return (
+    <LegalLayout title="Privacy Policy (Summary)" updated={EN_UPDATED}>
+      <p>
+        This is a summary of our Privacy Policy. If there is any difference between this summary and the{" "}
+        <Link href="/zh/privacy" hrefLang="zh-TW">
+          Chinese version
+        </Link>
+        , the Chinese version prevails.
+      </p>
+
+      <h2>Who we are</h2>
+      <p>This website is operated by Gung-Ho Culture Ltd. (共好玟化組織發展顧問有限公司), Taipei, Taiwan.</p>
+      <p>
+        This policy covers the Chinese and English versions of this website. It does not cover external sites we link to, such as our online store, online tools, LINE,
+        LinkedIn, Facebook, or Google Forms.
+      </p>
+
+      <h2>What we collect and why</h2>
+      <p>
+        Contact form: your name and email (required), and your organization, topic and message (optional). We use them to reply to you, schedule meetings and share service
+        information.
+      </p>
+      <p>Email subscription: your email. We use it to send updates on sustainability trends, courses and events.</p>
+      <p>
+        White paper download: your name, job title, email and the white paper you choose. We use them to send the download, understand who is reading, and send related
+        updates.
+      </p>
+      <p>We ask for your consent to this policy before you submit the subscription or download form.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep your data until the purpose for which it was collected has been fulfilled, or until you ask us to delete it.</p>
+
+      <h2>Who can see it</h2>
+      <p>Form submissions are sent to our customer service mailbox (Google Workspace). Only staff who handle inquiries can access it.</p>
+      <p>We do not sell, rent or trade your data, and we do not share it with third parties unless required by law.</p>
+      <p>
+        Your data may be processed in Taiwan and in regions where our hosting provider (Vercel) and email provider (Google) operate, including the United States.
+      </p>
+
+      <h2>Cookies and logs</h2>
+      <p>We use one cookie, NEXT_LOCALE, to remember your language for one year. It contains no personal data.</p>
+      <p>
+        We do not use analytics or advertising trackers. Our hosting provider keeps short-term technical logs (such as IP address and browser type) for security and
+        operations.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>You can ask to access, copy, correct or delete your data, or stop receiving our emails, at any time.</p>
+
+      <h2>Contact</h2>
+      <p>{mail}</p>
     </LegalLayout>
   )
 }

@@ -99,7 +99,7 @@ const sustainability = {
     steps: [
       { en: "Input", zh: "投入", description: "為達成目標投入的資源：人力、財務、物資、時間、專業" },
       { en: "Activity", zh: "活動", description: "如計畫、工作坊、利害關係人參與" },
-      { en: "Output", zh: "產出", description: "活動直接產生、可計算的表層成績，如報告、產品、數據資料", note: "回答「我們做了什麼？」" },
+      { en: "Output", zh: "產出", description: "活動直接產生、可計算的表層成績，如報告、產品、數據資料", note: "回答「我們交出了什麼？」" },
       { en: "Outcome", zh: "成果", description: "目標對象身上發生的、可衡量的改變（能力、情感、態度、行為、情境）" },
       // The book's closing clause 回答「所以呢？」 sits under the box, as in the client's sketch.
       { en: "Impact", zh: "影響力", description: "由成果引發的宏觀、長期、系統性改變，如環境保護、健康福祉、社會平等", note: "回答「所以呢？」", accent: true },

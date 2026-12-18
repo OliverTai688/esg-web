@@ -19,9 +19,8 @@ export const site = {
     zh: "臺北市松山區南京東路4段50號11樓",
     en: "11F., No. 50, Sec. 4, Nanjing E. Rd., Songshan Dist., Taipei City 10553, Taiwan (R.O.C.)",
   },
-  // Company mailbox shown with the company details
-  email: "gungho90223501@coesg.tw",
-  // Customer-service mailbox for enquiries (rev2 #6: the old support mailbox was deleted)
+  // The site's only contact mailbox (final round R09: gungho90223501@coesg.tw was removed
+  // everywhere; rev2 #6: the old support mailbox was deleted).
   supportEmail: "gho001@coesg.tw",
   // 共好玟化 official LINE (rev2 #5). Used on the Chinese site only; the English
   // site replaces LINE with email or LinkedIn (EN rule R17).
@@ -46,6 +45,8 @@ export const site = {
   ogImage: { url: "/og-image.png", width: 1200, height: 630, alt: "共好玟化 CO-ESG｜點亮你獨特的專業價值" },
   // ESG共學坊 store (client, 2026-10-09): the store category on the ESG共學坊 platform's own site.
   storeUrl: "https://coesg.tw/categories/branding",
+  // ESG共學坊 subscription plans on the old platform (final round R10, until the store switch, L04).
+  plansUrl: "https://coesg.tw/plans",
 } as const
 
 // Where a "talk to us" button goes. The Chinese site uses the official LINE for

@@ -101,18 +101,18 @@ export default async function SustainabilityPage({ params }: { params: Promise<{
           <SectionHeader kicker={s.whoWeAre.label} title={s.whoWeAre.title} className="lg:col-start-2" />
           <figure className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <div className="flex items-end gap-7 lg:block">
-              {/* The founder in an arch-topped doorway. rev2 #26: the photo is a square
-                  head-and-shoulders shot with the face left of centre and the hair close
-                  to the top edge, so the frame is 4:5 anchored top-left (face centred) and
-                  the arch is elliptical (50% / 30%) so its curve clears the head. */}
+              {/* The founder in an arch-topped doorway. Final round R04: a 4:5 photo with the
+                  face centred, the whole head and room above it, on one solid colour
+                  (scripts/build-assets-rev2.mjs, buildFounder). The arch is elliptical
+                  (50% / 30%) so its curve clears the head. */}
               <div className="relative w-32 shrink-0 sm:w-40 lg:w-[220px]">
                 <Image
-                  src="/team/consultant-01.jpg"
+                  src="/team/founder.webp"
                   alt={t.home.story.founderName}
-                  width={300}
-                  height={300}
+                  width={480}
+                  height={600}
                   sizes="(min-width: 1024px) 220px, 160px"
-                  className="relative aspect-[4/5] w-full rounded-t-[50%_30%] object-cover object-left-top"
+                  className="relative aspect-[4/5] w-full rounded-t-[50%_30%] object-cover"
                 />
               </div>
               <figcaption className="lg:mt-9">

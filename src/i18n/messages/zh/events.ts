@@ -73,7 +73,7 @@ const events = {
     // rev2 #35: the 2025 農創師 registration page is gone; the pre-recorded course keeps
     // its current link until the client sends the new one.
     externalLinks: [
-      { label: "ESG 永續思維品牌與社會影響力策略班（預錄課程）", href: "https://shanyun.havppen.com/course/esg", note: "線上課程更新中" },
+      { label: "ESG 永續思維品牌與社會影響力策略班（預錄課程）", href: "https://shanyun.kaik.io/categories/esg", note: "線上課程更新中" },
     ],
     // 2026 run of the same course, from the client's syllabus document (public outline only).
     farmCourse: {
@@ -279,6 +279,10 @@ const events = {
       furtherReading: "延伸閱讀",
       others: "其他白皮書案例",
       metaSuffix: "永續白皮書案例",
+      // Final round R08: the figure opens large, like the founder's certificates
+      zoomOpen: "放大檢視：",
+      zoomClose: "關閉",
+      zoomHint: "可上下左右滑動，看完整頁面。",
     },
     download: {
       label: "白皮書下載",

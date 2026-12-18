@@ -22,8 +22,11 @@ export interface WhitepaperCase {
   furtherReading?: { label: Text; href: string }
   /** Cover image (public/whitepapers/covers/) */
   cover: string
-  /** Figure for the case page (public/whitepapers/figures/) */
-  figure?: { src: string; alt: Text }
+  /**
+   * Figure for the case page (public/whitepapers/figures/). With `large`, pressing the
+   * figure opens a large, sharp version of the page in a dialog (final round R08).
+   */
+  figure?: { src: string; alt: Text; large?: { src: string; width: number; height: number } }
   /**
    * The white paper PDF given to visitors after the download form (#53②).
    * For now the client's original Drive files (#53①); the compressed web
@@ -67,6 +70,8 @@ export const whitepaperCases: readonly WhitepaperCase[] = [
     figure: {
       src: "/whitepapers/figures/taku-repair-data.webp",
       alt: { zh: "大古鑄鐵白皮書「修而不丟」數據頁", en: "The “repair, don’t replace” data page from TAKU’s white paper" },
+      // Page 25 of the original PDF, rendered from its live text (scripts/build-assets-rev2.mjs)
+      large: { src: "/whitepapers/figures/taku-repair-data-large.webp", width: 2573, height: 1819 },
     },
     downloadUrl: "https://drive.google.com/file/d/1UahaplTlGxY8kdO1KbqQm5aFZBnK-cK8/view",
   },

@@ -66,7 +66,6 @@ const common = {
       founded: "Founded",
       address: "Address",
       website: "Website",
-      email: "Email",
     },
   },
   notFound: {

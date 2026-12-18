@@ -7,9 +7,11 @@ import { Input } from "@/components/ui/input"
 import { site } from "@/lib/site"
 import { formCopy } from "./messages"
 import { useFormPost } from "./useFormPost"
-import { FieldErrorText, FormStatusText, Honeypot, RequiredMark, errorProps, fieldLabelClass } from "./parts"
+import { ConsentField, FieldErrorText, FormStatusText, Honeypot, RequiredMark, errorProps, fieldLabelClass } from "./parts"
 
 // rev2 #53②: name, job title and email (all required) and which white paper.
+// Final round R15: plus the required privacy consent checkbox; without it nothing is sent
+// and no download link appears.
 // On submit, /api/forms emails gho001@coesg.tw (including the chosen paper);
 // only after that succeeds does the download link for that paper appear here.
 // The download URLs are in the page anyway, so this is a courtesy gate, not access control.
@@ -109,6 +111,7 @@ export function WhitepaperDownload({ locale, papers }: { locale: string; papers:
           </div>
           <FieldErrorText id="wp-paper" error={errors.paperId} copy={copy} />
         </fieldset>
+        <ConsentField id="wp-consent" locale={locale} error={errors.consent} copy={copy} />
         <Button type="submit" size="lg" className="w-full sm:w-auto" aria-disabled={state.status === "sending"}>
           <Download />
           {t.submit}
@@ -119,7 +122,9 @@ export function WhitepaperDownload({ locale, papers }: { locale: string; papers:
 
       {ready && (
         <div className="space-y-4">
-          <Button asChild size="lg" className="h-auto min-h-13 whitespace-normal py-3 text-left">
+          {/* sm:whitespace-normal: the button's base style keeps text on one line from sm up, which made
+              the long English link push the founder column aside (found in the R15 check). */}
+          <Button asChild size="lg" className="h-auto min-h-13 whitespace-normal py-3 text-left sm:whitespace-normal">
             <a ref={linkRef} href={ready.url} target="_blank" rel="noopener noreferrer">
               <Download />
               {t.download.replace("{title}", ready.title)}

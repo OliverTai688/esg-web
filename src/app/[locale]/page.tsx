@@ -52,7 +52,12 @@ const LOGO_GRID: Record<ClientGroup, string> = {
 }
 
 // The 學會 testimonial uses its vertical logo; the logo wall keeps the horizontal one (rev2 #13).
-const TESTIMONIAL_LOGO: Record<string, string> = { tlaa: "/clients/tlaa-vertical.webp" }
+// Final round R01: 臺灣休閒農業學會 uses its upright logo (學會LOGO_0.png) here, and both it and
+// 齊禾 fill the largest box that fits in the disc (ratio = width ÷ height of the file).
+const TESTIMONIAL_LOGO: Record<string, { src: string; ratio?: number }> = {
+  tlaa: { src: "/clients/tlaa-vertical.webp", ratio: 800 / 785 },
+  chihe: { src: "/clients/chihe.webp", ratio: 800 / 154 },
+}
 
 // rev2 #24: where 立即購書 / Buy the book leads (same link for both languages).
 const BOOK_URL = "https://app.flashfalcon.info/esgevvon/shop/retail_1791864065_a47821e9"
@@ -79,7 +84,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // Each testimonial's logo; entries without a client are text cards
   const testimonialLogos = h.trust.testimonials.map((item) => {
     const client = getClient(item.client)
-    return client ? { src: TESTIMONIAL_LOGO[client.id] ?? clientLogo(client.id), alt: clientName(client, english) } : null
+    if (!client) return null
+    const special = TESTIMONIAL_LOGO[client.id]
+    return { src: special?.src ?? clientLogo(client.id), ratio: special?.ratio, alt: clientName(client, english) }
   })
   const situationHref: Record<string, string> = {
     supplyChain: `/${locale}/sustainability#services-supply-chain`,

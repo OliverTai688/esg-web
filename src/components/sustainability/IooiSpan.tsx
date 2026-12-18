@@ -13,14 +13,15 @@ interface Step {
 
 // rev2 #28: the chain of events (IOOI) as in chapter 2 of the book: five boxes
 // of equal height, left to right, joined by arrows; stacked top to bottom on
-// phones. Header colours in order: grey, dark grey, yellow, orange, dark orange
-// (CIS). White text only on the darker three (contrast).
+// phones. Final round R02: header colours in order Input #595959, Activity
+// #F9A500, Output #F38A0E, Outcome #EE6E1C, Impact #E8532A. White text on the
+// grey; dark text on the four warm colours, where it has the higher contrast.
 const HEADS = [
-  "bg-[#8A8E97] text-ink",
-  "bg-brand-grey text-white",
-  "bg-brand-yellow text-ink",
-  "bg-brand-orange text-white",
-  "bg-[#B8401F] text-white",
+  "bg-[#595959] text-white",
+  "bg-[#F9A500] text-ink",
+  "bg-[#F38A0E] text-ink",
+  "bg-[#EE6E1C] text-ink",
+  "bg-[#E8532A] text-ink",
 ]
 
 export function IooiSpan({ steps, caption, className }: { steps: readonly Step[]; caption?: string; className?: string }) {

@@ -104,7 +104,7 @@ export default async function LocaleLayout({
               taxID: site.taxId,
               foundingDate: String(site.foundingYear),
               founder: { "@type": "Person", name: site.founder.zh },
-              email: site.email,
+              email: site.supportEmail,
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "南京東路4段50號11樓",

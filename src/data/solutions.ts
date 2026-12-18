@@ -67,7 +67,7 @@ const same = (action: SolutionAction) => ({ zh: action, en: action })
 
 // The online course link and the subscription store follow #35 / #41: the store
 // URL lives in site.ts so the switch to the new store is one edit.
-const ONLINE_COURSE_URL = "https://shanyun.havppen.com/course/esg"
+const ONLINE_COURSE_URL = "https://shanyun.kaik.io/categories/esg"
 const BOOK_URL = "https://app.flashfalcon.info/esgevvon/shop/retail_1791864065_a47821e9"
 const MESSAGING_REVIEW_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdT5TmaVqs12y-HNTEx3UKleJ7GGXMnnkEDN5zc-IWivaAMcA/viewform"
 
@@ -198,7 +198,9 @@ export const solutionCategories: readonly SolutionCategory[] = [
           en: "Watch online at any time, and build a foundation in ESG thinking and brand impact strategy. Taught in Mandarin.",
         },
         price: { zh: "NT$18,500", en: "NT$18,500" },
-        note: { zh: "線上課程更新中", en: "Online course being updated" },
+        // Final round R13: the English "being updated" label is removed; the Chinese one stays until
+        // the client decides (confirmation P01).
+        note: { zh: "線上課程更新中", en: "" },
         button: { label: { zh: "前往課程", en: "Go to the course" }, ...same({ type: "external", href: ONLINE_COURSE_URL }) },
       },
       {

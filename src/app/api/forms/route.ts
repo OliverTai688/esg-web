@@ -73,6 +73,9 @@ const FORM_PAGES: Record<FormKind, string> = {
   whitepaper: "/events/impact-whitepaper",
 }
 
+// Final round R15: the server only accepts these two forms with the consent box ticked.
+const CONSENT_LINE = "隱私權政策：填表人已勾選同意"
+
 function taipeiTime(date = new Date()) {
   return new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", dateStyle: "medium", timeStyle: "short", hour12: false }).format(date)
 }
@@ -115,7 +118,7 @@ function compose(kind: FormKind, locale: "zh" | "en", v: Record<string, string>,
   if (kind === "subscribe") {
     return {
       subject: `[官網] ${FORM_NAMES.subscribe}｜${v.email}`,
-      lines: [...header, `Email：${v.email}`, "", "請把這個地址加入訂閱名單。對方要求取消訂閱時，請從名單移除。", ...footer],
+      lines: [...header, `Email：${v.email}`, CONSENT_LINE, "", "請把這個地址加入訂閱名單。對方要求取消訂閱時，請從名單移除。", ...footer],
     }
   }
   return {
@@ -126,6 +129,7 @@ function compose(kind: FormKind, locale: "zh" | "en", v: Record<string, string>,
       `姓名：${v.name}`,
       `職稱：${v.jobTitle}`,
       `Email：${v.email}`,
+      CONSENT_LINE,
       ...footer,
     ],
   }

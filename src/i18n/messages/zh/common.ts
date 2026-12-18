@@ -54,7 +54,7 @@ const common = {
     social: "社群媒體",
     newWindow: "（另開新視窗）",
     navTitle: "網站導覽",
-    store: "ESG共學坊商城",
+    store: "永續商城",
     tools: "線上工具",
     // rev2 #7
     terms: "使用者條款",
@@ -69,7 +69,6 @@ const common = {
       founded: "成立年份",
       address: "公司地址",
       website: "官方網站",
-      email: "電子信箱",
     },
   },
   notFound: {
