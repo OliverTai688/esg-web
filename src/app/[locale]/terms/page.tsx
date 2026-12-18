@@ -11,7 +11,8 @@ import { ChineseOnly, LegalLayout } from "../_legal/LegalLayout"
 // │ "This page is currently available in Chinese only" (EN R37).             │
 // └──────────────────────────────────────────────────────────────────────────┘
 
-const UPDATED = "最後更新：2026 年 11 月 9 日"
+// Final round R14 (2026-12-18): 「ESG共學坊商城」 renamed 「永續商城」.
+const UPDATED = "最後更新：2026 年 12 月 18 日"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -48,7 +49,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
       <ul>
         <li>網站上列出的價格與服務內容，以網站當時公告為準，本公司可以視情況調整。</li>
         <li>實際的合作內容、價格、付款方式與時程，以雙方書面約定或本公司提供的報價單為準。</li>
-        <li>課程報名、訂閱與商品購買在外部平台（例如 ESG共學坊商城）完成，適用該平台的條款與退費規定。</li>
+        <li>課程報名、訂閱與商品購買在外部平台（例如永續商城）完成，適用該平台的條款與退費規定。</li>
       </ul>
 
       <h2>三、智慧財產權</h2>
@@ -70,7 +71,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
       <h2>五、外部連結</h2>
       <p>
-        本網站有連到其他網站的連結，例如 LINE、LinkedIn、Facebook、ESG共學坊商城、線上工具與 Google 表單。這些網站由各自的經營者負責，內容與隱私做法不在本條款與本網站隱私權政策的範圍內，請在使用前另行閱讀它們的條款。
+        本網站有連到其他網站的連結，例如 LINE、LinkedIn、Facebook、永續商城、線上工具與 Google 表單。這些網站由各自的經營者負責，內容與隱私做法不在本條款與本網站隱私權政策的範圍內，請在使用前另行閱讀它們的條款。
       </p>
 
       <h2>六、免責聲明</h2>

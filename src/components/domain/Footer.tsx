@@ -146,13 +146,6 @@ export function Footer({ locale, dict }: FooterProps) {
                 </a>
               </dd>
 
-              <dt className="text-white/60">{footer.company.email}</dt>
-              <dd className="break-all">
-                <a href={`mailto:${site.email}`} className={linkClass}>
-                  {site.email}
-                </a>
-              </dd>
-
               <dt className="text-white/60">{footer.supportEmail}</dt>
               <dd className="break-all">
                 <a href={`mailto:${site.supportEmail}`} className={linkClass}>

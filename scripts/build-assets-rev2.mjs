@@ -154,14 +154,16 @@ async function buildLogos() {
 const TEAM = [
   ["evvon-wu", "01_吳玟樺_Evvon-Wu.jpg", { x: 1608, y: 1064, size: 943 }],
   ["caren-yeh", "02_葉毓亭_Caren-Yeh.jpg", { x: 366, y: 532, size: 258 }],
-  ["selena-hung", "03_洪素英_Selena-Hung.jpg", { x: 287, y: 240, size: 208 }],
+  // Final round (11/23): the photo sent on 11/23 16:58 (same Drive file, new version).
+  ["selena-hung", "03_洪素英_Selena-Hung（20261123版）.jpg", { x: 2480, y: 1208, size: 1347 }],
   // Cut-out PNG, only 496×503: use its full height, on the site's cream #FBF8F4.
   ["jay-wei", "04_魏名聰_Jay-Wei.png", { x: 176, y: 135, size: 222 }, { cutout: true }],
   ["eric-liu", "05_劉建成_Eric-Liu.jpg", { x: 1199, y: 819, size: 565 }],
   ["chung-hsuan-tu", "06_屠崇軒_Chung-Hsuan-Tu.jpg", { x: 1517, y: 966, size: 931 }],
   ["daniel-hsiao", "07_蕭冠宇_Daniel-Hsiao.jpg", { x: 659, y: 536, size: 325 }],
   ["joyce-lee", "08_李詠婕_Joyce-Lee.jpg", { x: 1407, y: 953, size: 681 }],
-  ["sylvia-shih", "09_石珮萱_Sylvia-Shih（高解析）.jpg", { x: 656, y: 469, size: 456 }],
+  // Final round (R05): the photo updated on 11/13 in the same Drive file (a PNG despite its .jpg name there).
+  ["sylvia-shih", "09_石珮萱_Sylvia-Shih（20261113版）.png", { x: 404, y: 296, size: 258 }],
   ["mina-chen", "10_陳宜均_Mina-Chen.jpg", { x: 1605, y: 1501, size: 1146 }],
 ]
 
@@ -187,13 +189,57 @@ async function buildTeam() {
   }
 }
 
+// ── Founder photo for /sustainability#who-we-are (final round R04) ───────────
+// The old headshot (consultant-01.jpg, 300×300) cut the top of the head and had a
+// patterned blue background. This is the same photo session at full size
+// (01_吳玟樺_Evvon-Wu.jpg): the person is cut out with a mask (made once with
+// macOS Vision person segmentation, saved next to the photo as （人像遮罩）.png)
+// and laid on one solid colour, the photo's own light grey, so the hair edge
+// stays natural. Frame 4:5, face centred horizontally, the whole head with room
+// above it for the arch-topped frame on the page.
+const FOUNDER = {
+  photo: "05-顧問團隊/01_吳玟樺_Evvon-Wu.jpg",
+  mask: "05-顧問團隊/01_吳玟樺_Evvon-Wu（人像遮罩）.png",
+  face: { x: 1608, y: 1064, size: 943 },
+  headTop: 639, // top of the hair in the mask
+  background: "#DCDBE0",
+}
+
+async function buildFounder() {
+  const photo = source(FOUNDER.photo)
+  const maskFile = source(FOUNDER.mask)
+  if (!photo || !maskFile) return
+  const meta = await sharp(photo).metadata()
+  // A slightly softened mask so the cut edge does not look pasted on.
+  const mask = await sharp(maskFile).greyscale().blur(2).raw().toBuffer({ resolveWithObject: true })
+  const rgb = await sharp(photo).rotate().removeAlpha().raw().toBuffer()
+  const person = await sharp(rgb, { raw: { width: meta.width, height: meta.height, channels: 3 } })
+    .joinChannel(mask.data, { raw: { width: mask.info.width, height: mask.info.height, channels: 1 } })
+    .png()
+    .toBuffer()
+  const flat = await sharp({ create: { width: meta.width, height: meta.height, channels: 3, background: FOUNDER.background } })
+    .composite([{ input: person }])
+    .png()
+    .toBuffer()
+  const { face, headTop } = FOUNDER
+  const h = Math.round(face.size * 3)
+  const w = Math.round(h * 0.8)
+  const left = Math.round(face.x + face.size / 2 - w / 2)
+  const top = Math.max(0, Math.round(headTop - h * 0.17))
+  const path = "team/founder.webp"
+  const info = await sharp(flat).extract({ left, top, width: w, height: h }).resize(480, 600).webp({ quality: 84 }).toFile(out(path))
+  report(path, info, `crop ${w}×${h}`)
+}
+
 // ── Case photos: footprint cases (#38) and the photo wall (#46) ─────────────
 // [destination, source, how]. how: "centre" etc. = sharp cover position; { crop } = region first;
 // { contain } = fit inside and pad with the given colour (for a certificate whose border must stay whole).
 const PHOTOS = [
-  // 星芽 promo image: keep the title and the gift box; cut off the price bar (新春價 $899, contact),
-  // which starts at y = 929, and the 一份禮盒｜陪伴花蓮 tag above the title (ends at y = 126).
-  ["cases/footprints/jooin-sifan.webp", `${CASES}/案例一_星芽×思凡/01_十穀拾穀禮盒（主圖・需裁掉底部售價欄）.png`, { crop: { left: 8, top: 129, width: 1064, height: 798 } }],
+  // 星芽 promo image (final round R07): only the gift box and the products. Cut off everything
+  // above the box (the 一份禮盒｜陪伴花蓮 tag and the 掃碼禮盒 QR Code／訂閱花蓮復原第一線回報
+  // slogan end at y ≈ 350), the price bar at the bottom (starts at y ≈ 929) and the SDG badges on
+  // the right (x ≥ 960). That region is wider than 4:3, so it sits on a blurred copy of itself.
+  ["cases/footprints/jooin-sifan.webp", `${CASES}/案例一_星芽×思凡/01_十穀拾穀禮盒（主圖・需裁掉底部售價欄）.png`, { crop: { left: 100, top: 395, width: 855, height: 530 }, pad: true }],
   ["cases/footprints/rafac-showy.webp", `${CASES}/案例二_RAFAC×處處花版/01_禮盒（主圖）.png`, "centre"],
   ["cases/footprints/youthbud-bliss.webp", `${CASES}/案例三_中華少年×大慶/01_澎湖大會合照（主圖）.jpg`, "centre"],
   ["cases/footprints/gsa-forum.webp", `${CASES}/案例四_2025台北國際論壇/02_論壇背板合照（主圖）.jpg`, "centre"],
@@ -228,6 +274,15 @@ async function buildPhotos() {
     const meta = await image.metadata()
     if (meta.hasAlpha) image = image.flatten({ background: "#ffffff" })
     if (how.crop) image = sharp(await image.extract(how.crop).toBuffer())
+    if (how.pad) {
+      // Fit the whole region in 4:3 over a blurred, slightly darkened cover of the same region.
+      const region = await image.png().toBuffer()
+      const fg = await sharp(region).resize(1200, 900, { fit: "inside" }).toBuffer()
+      const bg = await sharp(region).resize(1200, 900, { fit: "cover" }).blur(28).modulate({ brightness: 0.8 }).toBuffer()
+      const info = await sharp(bg).composite([{ input: fg, gravity: "centre" }]).webp({ quality: 80 }).toFile(out(path))
+      report(path, info, `from ${meta.width}×${meta.height}, padded`)
+      continue
+    }
     if (how.contain) image = image.resize(1200, 900, { fit: "contain", background: how.contain })
     else image = image.resize(1200, 900, { fit: "cover", position: typeof how === "string" ? how : "centre" })
     const info = await image.webp({ quality: 80 }).toFile(out(path))
@@ -243,6 +298,9 @@ const IMAGES = [
   ["whitepapers/covers/modulab.webp", `${WP}/封面與配圖/03_ModuLab_封面.jpg`, 1000],
   ["whitepapers/covers/chinyi.webp", `${WP}/封面與配圖/04_勤億蛋品_封面（1024px縮圖）.png`, 1000],
   ["whitepapers/figures/taku-repair-data.webp", `${WP}/封面與配圖/01_大古鑄鐵_內文配圖_修而不丟數據頁.jpg`, 1600],
+  // Final round R08: the large view of the 修而不丟 page when the figure is clicked. Page 25 of
+  // the original PDF has live text, so rendered at 220 dpi the small numbers stay sharp.
+  ["whitepapers/figures/taku-repair-data-large.webp", `${WP}/PDF原檔（勿覆蓋）/01_大古鑄鐵_白皮書.pdf`, 2600, { page: 25 }],
   ["whitepapers/figures/modulab-kids.webp", `${WP}/封面與配圖/03_ModuLab_內文配圖_孩子使用照.png`, 1600],
   // The full jacket spread (back flap, back, spine, front, front flap): only the front, right of the spine.
   ["books/sustainability-new-language.webp", "03-書封/永續新語言_書封（第24項）.jpg", 1000, { crop: { left: 1692, top: 0, width: 863, height: 1276 } }],
@@ -260,17 +318,17 @@ const IMAGES = [
 const scratch = mkdtempSync(join(tmpdir(), "rev2-assets-"))
 
 // First page of a PDF as a PNG, at 220 dpi (an A4 page is then about 2570px on its long edge).
-function renderPdfPage(file) {
-  const prefix = join(scratch, basename(file, ".pdf").replace(/[^\w-]/g, "_") || "page")
-  execFileSync("pdftoppm", ["-png", "-r", "220", "-f", "1", "-l", "1", "-singlefile", file, prefix])
+function renderPdfPage(file, page = 1) {
+  const prefix = join(scratch, `${basename(file, ".pdf").replace(/[^\w-]/g, "_") || "page"}-${page}`)
+  execFileSync("pdftoppm", ["-png", "-r", "220", "-f", String(page), "-l", String(page), "-singlefile", file, prefix])
   return `${prefix}.png`
 }
 
 async function buildImages() {
-  for (const [path, src, edge, { crop, turn } = {}] of IMAGES) {
+  for (const [path, src, edge, { crop, turn, page } = {}] of IMAGES) {
     let file = source(src)
     if (!file) continue
-    if (file.endsWith(".pdf")) file = renderPdfPage(file)
+    if (file.endsWith(".pdf")) file = renderPdfPage(file, page)
     let image = sharp(file).rotate()
     const meta = await image.metadata()
     if (meta.hasAlpha) image = image.flatten({ background: "#ffffff" })
@@ -440,6 +498,7 @@ if (process.argv.includes("pdf")) {
 } else {
   await buildLogos()
   await buildTeam()
+  await buildFounder()
   await buildPhotos()
   await buildImages()
   console.log("\nLogo aspect ratios ≥ 2.6 (wide):", Object.entries(logoRatios).filter(([, r]) => r >= 2.6).map(([id]) => id).join(", "))

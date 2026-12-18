@@ -67,9 +67,10 @@ const events = {
       { stage: "integrate", theme: "Module 8", title: "Integrating & Showcasing Impact", subtitle: "Data collection × impact reporting × Sustainability White Paper", description: "Bring together what you have learned across the modules and, through survey design, data analysis and report writing, produce your organisation's own sustainability impact document.", audience: "Learners with a solid sustainability foundation who want to produce tangible results" },
     ],
     externalTitle: "Further Courses",
-    // Course names follow the EN glossary (items 29 and 31)
+    // Course names follow the EN glossary (items 29 and 31). Final round R13: new course URL,
+    // and no "Online course being updated" label in English.
     externalLinks: [
-      { label: "Online Course: ESG and Social Impact Strategy for Brands (Taught in Mandarin)", href: "https://shanyun.havppen.com/course/esg", note: "Online course being updated" },
+      { label: "Online Course: ESG and Social Impact Strategy for Brands (Taught in Mandarin)", href: "https://shanyun.kaik.io/categories/esg", note: "" },
     ],
     farmCourse: {
       label: "2026 Sustainable Agri-Innovator Programme content",
@@ -270,6 +271,9 @@ const events = {
       furtherReading: "Further reading",
       others: "More Sustainability White Paper cases",
       metaSuffix: "Sustainability White Paper case",
+      zoomOpen: "Enlarge: ",
+      zoomClose: "Close",
+      zoomHint: "Swipe to see the whole page.",
     },
     download: {
       label: "Download",

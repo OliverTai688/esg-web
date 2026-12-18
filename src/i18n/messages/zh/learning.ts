@@ -1,5 +1,8 @@
 import type { ChapterDef } from "@/lib/chapters"
 
+// The ESG共學坊 subscription card at the bottom of /learning. English has none (final round R12).
+type SubscriptionCard = { title: string; body: string; cta: string; logo: string } | undefined
+
 // /learning (topic hub), /insights (chronological newsroom), the article page
 // and the topic listing pages.
 // Page sections of /learning in page order: the single source for the navbar
@@ -73,23 +76,24 @@ const learning = {
     title: "逛逛永續商城",
     // #42: how to choose between the three entries (client copy)
     intro: "想單買某一堂課，到永續商城；想每週持續學，訂閱 ESG共學坊（每週線上課與回放）；想先自己動手試試，用線上工具。",
+    // Final round R10: the store card is the store only; the ESG共學坊 logo sits on the subscription card.
     store: {
       title: "永續商城",
-      // 待客戶確認 (D5, rev2 #41①): our proposed wording, about courses only. Alternatives are in the rev2 report.
-      body: "ESG共學坊的永續課程都在永續商城，挑你需要的那一堂，單堂購買。",
+      body: "單堂線上講座、講師與合作夥伴的永續好物，都在永續商城。",
       cta: "前往永續商城",
-      logo: "ESG共學坊 CLASS",
     },
-    // #42: from the old subscription page, without the price; subscribing happens in the store
+    // #42: from the old subscription page, without the price. R10: the button goes to the
+    // old platform's plans page (site.plansUrl).
     subscription: {
       title: "ESG共學坊訂閱",
       body: "每週線上授課、影片回放、講師投影片、交流社群、課程優惠折扣，持續精進永續知識。",
-      cta: "前往永續商城",
-    },
-    // #43: links to site.toolsUrl
+      cta: "看訂閱方案",
+      logo: "ESG共學坊 CLASS",
+    } as SubscriptionCard,
+    // #43: links to site.toolsUrl. Final round R11: new body copy.
     tools: {
       title: "線上工具",
-      body: "用我們的自助線上工具，先自己動手試試。",
+      body: "用線上健檢和測驗，先自己動手試試。",
       cta: "打開線上工具",
     },
   },

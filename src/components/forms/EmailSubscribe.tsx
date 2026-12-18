@@ -7,7 +7,7 @@ import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { formCopy } from "./messages"
 import { useFormPost } from "./useFormPost"
-import { FieldErrorText, FormStatusText, Honeypot, errorProps, fieldLabelClass } from "./parts"
+import { ConsentField, FieldErrorText, FormStatusText, Honeypot, errorProps, fieldLabelClass } from "./parts"
 
 export interface EmailSubscribeLabels {
   label: string
@@ -30,6 +30,8 @@ export function EmailSubscribe({ locale, labels, className }: { locale: string; 
     if (await submit(form)) {
       const input = form.elements.namedItem("email")
       if (input instanceof HTMLInputElement) input.value = ""
+      const consent = form.elements.namedItem("consent")
+      if (consent instanceof HTMLInputElement) consent.checked = false
     }
   }
 
@@ -39,7 +41,8 @@ export function EmailSubscribe({ locale, labels, className }: { locale: string; 
       <label className={fieldLabelClass} htmlFor="subscribe-email">
         {labels.label}
       </label>
-      <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+      {/* Phones: email, consent, button. Wider: email and button on one row, consent below. */}
+      <div className="mt-2 grid gap-x-3 gap-y-2 sm:grid-cols-[1fr_auto]">
         <Input
           id="subscribe-email"
           name="email"
@@ -48,15 +51,17 @@ export function EmailSubscribe({ locale, labels, className }: { locale: string; 
           placeholder="name@example.com"
           required
           maxLength={254}
-          className="sm:flex-1"
           {...errorProps("subscribe-email", error)}
         />
-        <Button type="submit" className="h-12 shrink-0" aria-disabled={state.status === "sending"}>
+        <div className="sm:order-last sm:col-span-2">
+          <FieldErrorText id="subscribe-email" error={error} copy={copy} />
+          <ConsentField id="subscribe-consent" locale={locale} error={state.fields.consent} copy={copy} />
+        </div>
+        <Button type="submit" className="mt-1 h-12 shrink-0 sm:mt-0" aria-disabled={state.status === "sending"}>
           {labels.submit}
         </Button>
       </div>
       <div className="mt-2 space-y-1">
-        <FieldErrorText id="subscribe-email" error={error} copy={copy} />
         <FormStatusText state={state} copy={copy} email={site.supportEmail} success={labels.success} />
         <p className="text-xs leading-relaxed text-muted-foreground">{labels.note}</p>
       </div>

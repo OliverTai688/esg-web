@@ -115,7 +115,7 @@ export function SolutionsTable({
                     <p className="font-display text-base font-bold leading-snug text-ink tabular-nums md:text-right lg:text-left">{item.price && pick(item.price)}</p>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 md:col-span-2 lg:col-span-1 lg:justify-end">
                       {action(item)}
-                      {item.note && <span className="text-xs font-bold text-muted-foreground">{pick(item.note)}</span>}
+                      {item.note && pick(item.note) && <span className="text-xs font-bold text-muted-foreground">{pick(item.note)}</span>}
                     </div>
                   </li>
                 )

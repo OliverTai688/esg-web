@@ -7,6 +7,8 @@ import type { FieldError, SubmitError } from "./schema"
 
 export interface FormCopy {
   required: string
+  /** The privacy consent checkbox (final round R15): `before` + linked `link` + `after` */
+  consent: { before: string; link: string; after: string; newWindow: string }
   sending: string
   field: Record<FieldError, string>
   /** `{email}` is replaced with the support mailbox */
@@ -26,12 +28,14 @@ export interface FormCopy {
 
 const zh: FormCopy = {
   required: "必填",
+  consent: { before: "我同意", link: "隱私權政策", after: "", newWindow: "（另開新視窗）" },
   sending: "送出中…",
   field: {
     required: "請填寫這個欄位。",
     email: "請輸入正確的 Email，例如 name@example.com。",
     tooLong: "內容太長，請縮短後再送出。",
     option: "請重新選擇一個選項。",
+    consent: "請勾選同意隱私權政策，才能送出。",
   },
   submit: {
     invalid: "有欄位需要修正，請檢查後再送出。",
@@ -54,12 +58,14 @@ const zh: FormCopy = {
 
 const en: FormCopy = {
   required: "Required",
+  consent: { before: "I agree to the ", link: "Privacy Policy", after: "", newWindow: " (opens in a new window)" },
   sending: "Sending...",
   field: {
     required: "Please fill in this field.",
     email: "Please enter a valid email address, for example name@example.com.",
     tooLong: "This is too long. Please shorten it and try again.",
     option: "Please choose an option again.",
+    consent: "Please agree to the Privacy Policy before you submit.",
   },
   submit: {
     invalid: "Some fields need attention. Please check them and try again.",

@@ -34,6 +34,36 @@ export function FieldErrorText({ id, error, copy }: { id: string; error: FieldEr
   )
 }
 
+// The privacy consent checkbox (final round R15): required, unticked at first. The policy
+// link opens in a new window so what the visitor has typed stays in the form.
+export function ConsentField({ id, locale, error, copy }: { id: string; locale: string; error: FieldError | undefined; copy: FormCopy }) {
+  return (
+    <div className="space-y-1">
+      <div className="flex min-h-11 items-center gap-3">
+        <input
+          id={id}
+          name="consent"
+          type="checkbox"
+          value="yes"
+          required
+          className="size-5 shrink-0 cursor-pointer accent-primary"
+          {...errorProps(id, error)}
+        />
+        <label htmlFor={id} className="cursor-pointer text-sm leading-relaxed text-ink">
+          {copy.consent.before}
+          <a href={`/${locale}/privacy`} target="_blank" rel="noopener" className="text-link font-bold">
+            {copy.consent.link}
+            <span className="sr-only">{copy.consent.newWindow}</span>
+          </a>
+          {copy.consent.after}
+          <RequiredMark label={copy.required} />
+        </label>
+      </div>
+      <FieldErrorText id={id} error={error} copy={copy} />
+    </div>
+  )
+}
+
 // Hidden from people (visually and from assistive tech); bots that fill every field fill this one.
 export function Honeypot() {
   return (

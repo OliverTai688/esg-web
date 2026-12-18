@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 import { Container } from "@/components/core/Container"
 import { Button } from "@/components/ui/button"
 import { ClientLogo } from "@/components/site/ClientLogo"
+import { ZoomableFigure } from "@/components/site/ZoomableFigure"
 import { getMessages } from "@/i18n/messages"
 import type { Locale } from "@/i18n/config"
 import { getClient } from "@/data/clients"
@@ -102,7 +103,17 @@ export default async function WhitepaperCasePage({ params }: CasePageProps) {
             d.cases.approach,
             <>
               <p>{pick(c.approach)}</p>
-              {c.figure && (
+              {c.figure?.large ? (
+                <ZoomableFigure
+                  src={c.figure.src}
+                  large={c.figure.large}
+                  alt={pick(c.figure.alt)}
+                  openLabel={d.cases.zoomOpen}
+                  closeLabel={d.cases.zoomClose}
+                  hint={d.cases.zoomHint}
+                  className="mt-6"
+                />
+              ) : c.figure && (
                 <Image
                   src={c.figure.src}
                   alt={pick(c.figure.alt)}
